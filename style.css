@@ -1,0 +1,243 @@
+/* ==========================================
+   --- VARIABLES Y RESET (TEMA OSCURO) ---
+   ========================================== */
+:root {
+    --bg-color: #121528;       /* Fondo azul marino muy oscuro */
+    --text-main: #ffffff;      /* Texto principal blanco */
+    --text-muted: #8e9bb0;     /* Texto secundario gris/azulado */
+    --primary-color: #38bdf8;  /* Cyan brillante (botones activos y bordes) */
+    --primary-hover: #0ea5e9;  /* Cyan más intenso para hover */
+    --card-bg: #1e233d;        /* Color oscuro para tarjetas y botones inactivos */
+    --border-color: #2a3152;   /* Bordes sutiles para separar elementos */
+    
+    /* Colores adaptados para las etiquetas (Badges) en modo oscuro */
+    --badge-cat-bg: #2d3752;
+    --badge-cat-text: #93c5fd;
+    --badge-no-signup-bg: #064e3b;
+    --badge-no-signup-text: #34d399;
+    --badge-signup-bg: #7c2d12;
+    --badge-signup-text: #fb923c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 2rem 1rem;
+}
+
+/* ==========================================
+   --- HEADER Y BUSCADOR ---
+   ========================================== */
+header {
+    max-width: 800px;
+    margin: 0 auto 3rem auto;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+.search-container {
+    margin-bottom: 2rem;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+    background-color: transparent; /* Fondo transparente para el tema oscuro */
+    color: var(--text-main);
+    border: 2px solid var(--border-color);
+    border-radius: 50px;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+#searchInput::placeholder {
+    color: var(--text-muted);
+}
+
+#searchInput:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.2); /* Brillo cyan */
+}
+
+/* ==========================================
+   --- FILTROS ---
+   ========================================== */
+.filter-section {
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.filter-label {
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.categories, .access-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+button {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+button.active {
+    background-color: var(--primary-color);
+    color: #0f172a; /* Texto oscuro para que contraste con el cyan brillante */
+    border-color: var(--primary-color);
+}
+
+/* ==========================================
+   --- CUADRÍCULA DE TARJETAS ---
+   ========================================== */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    border-color: var(--text-muted);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.3rem 0.6rem;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge.category {
+    background-color: var(--badge-cat-bg);
+    color: var(--badge-cat-text);
+}
+
+.badge.no-signup {
+    background-color: var(--badge-no-signup-bg);
+    color: var(--badge-no-signup-text);
+}
+
+.badge.requires-signup {
+    background-color: var(--badge-signup-bg);
+    color: var(--badge-signup-text);
+}
+
+.card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+}
+
+.card p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.visit-btn {
+    display: block;
+    text-align: center;
+    background-color: var(--primary-color); /* Botón principal llamativo */
+    color: #0f172a;
+    text-decoration: none;
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.visit-btn:hover {
+    background-color: var(--primary-hover);
+    transform: scale(1.02);
+}
+
+/* ==========================================
+   --- ESTADOS Y UTILIDADES ---
+   ========================================== */
+.no-results {
+    text-align: center;
+    padding: 3rem;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    border: 1px dashed var(--border-color);
+}
+
+.no-results p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+}
+
+/* Esta clase es vital para que el filtro funcione correctamente */
+.hidden {
+    display: none !important;
+}

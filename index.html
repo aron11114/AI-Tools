@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tools</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>AI Tools</h1>
+        <p>Discover and filter the most powerful AI tools on the internet.</p>
+        
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search by name, category or use case (e.g., 'voice', 'coding')...">
+        </div>
+
+        <div class="filter-section">
+            <span class="filter-label">Categories:</span>
+            <div class="categories" id="categoryFilters">
+                <button class="cat-btn active" data-category="all">All Categories</button>
+                <button class="cat-btn" data-category="text">Text & Writing</button>
+                <button class="cat-btn" data-category="image">Image & Design</button>
+                <button class="cat-btn" data-category="audio">Audio & Video</button>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <span class="filter-label">Access Type:</span>
+            <div class="access-filters" id="accessFilters">
+                <button class="acc-btn active" data-access="all">All Tools</button>
+                <button class="acc-btn" data-access="no-signup">⚡ No Sign-Up Required</button>
+                <button class="acc-btn" data-access="signup">🔑 Requires Account</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="tools-grid" id="toolsGrid"></div>
+
+        <div id="noResults" class="no-results hidden">
+            <p>No tools found matching your criteria. Try adjusting your search or filters!</p>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
